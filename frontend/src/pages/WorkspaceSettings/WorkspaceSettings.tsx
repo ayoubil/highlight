@@ -1,7 +1,7 @@
 import Alert from '@components/Alert/Alert'
 import { FieldsBox } from '@components/FieldsBox/FieldsBox'
 import { AdminRole } from '@graph/schemas'
-import { Box } from '@highlight-run/ui/components'
+import { Box, Table, DatePicker } from '@highlight-run/ui/components'
 import { AutoJoinForm } from '@pages/WorkspaceTeam/components/AutoJoinForm'
 import { Authorization } from '@util/authorization/authorization'
 import { useApplicationContext } from '@routers/AppRouter/context/ApplicationContext'
@@ -53,6 +53,24 @@ const WorkspaceSettings = () => {
 						>
 							<AutoJoinForm />
 						</Authorization>
+					</FieldsBox>
+					<FieldsBox id="settings">
+						<h3>Additional Settings</h3>
+						<p>Configure additional workspace settings below.</p>
+						<Table
+							data={[
+								{ key: 'Setting 1', value: 'Enabled' },
+								{ key: 'Setting 2', value: 'Disabled' },
+							]}
+							columns={[
+								{ title: 'Setting', dataIndex: 'key' },
+								{ title: 'Status', dataIndex: 'value' },
+							]}
+						/>
+						<DatePicker
+							label="Select Date"
+							onChange={(date) => console.log(date)}
+						/>
 					</FieldsBox>
 				</div>
 			</Box>

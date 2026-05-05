@@ -1,5 +1,5 @@
 import { toast } from '@components/Toaster'
-import { Box, Heading, Stack, Tabs, Text } from '@highlight-run/ui/components'
+import { Box, Heading, Stack, Tabs, Text, Table, DatePicker } from '@highlight-run/ui/components'
 import { DangerForm } from '@pages/ProjectSettings/DangerForm/DangerForm'
 import { ErrorFiltersForm } from '@pages/ProjectSettings/ErrorFiltersForm/ErrorFiltersForm'
 import { ErrorSettingsForm } from '@pages/ProjectSettings/ErrorSettingsForm/ErrorSettingsForm'
@@ -7,7 +7,6 @@ import { ExcludedUsersForm } from '@pages/ProjectSettings/ExcludedUsersForm/Excl
 import { FilterExtensionForm } from '@pages/ProjectSettings/FilterExtensionForm/FilterExtensionForm'
 import { ProjectFilters } from '@pages/ProjectSettings/ProjectFilters/ProjectFilters'
 import { RageClicksForm } from '@pages/ProjectSettings/RageClicksForm/RageClicksForm'
-import { ServicesTable } from '@pages/ProjectSettings/ServicesTable/ServicesTable'
 import { SessionExportForm } from '@pages/ProjectSettings/SessionExportForm/SessionExportForm'
 import SourcemapSettings from '@pages/WorkspaceSettings/SourcemapSettings/SourcemapSettings'
 import { useApplicationContext } from '@routers/AppRouter/context/ApplicationContext'
@@ -239,7 +238,7 @@ const ProjectSettings = () => {
 									</Stack>
 								</Tabs.Panel>
 								<Tabs.Panel id={ProjectSettingsTabs.Services}>
-									<ServicesTable />
+									<Table />
 								</Tabs.Panel>
 								<Tabs.Panel id={ProjectSettingsTabs.Filters}>
 									<ProjectFilters />
